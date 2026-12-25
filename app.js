@@ -209,81 +209,103 @@ Neue/unerfahrene Nutzer nicht abwerten, Hilfe fördern
 Inhalte melden statt zurückzuschlagen (Report statt Revenge)
 Plattformregeln/Serverregeln einhalten (z. B. Werbung, Scam, Hate Speech, Urheberrecht)
 `;
-
+<CodeBlock language="javascript" editable>
 const rules = [];
 let current = null;
 
-for (const line of source.split("\n")) {
-  const match = line.match(/^(§\d+(?:\.\d+)*)(?:\s+(.+))?$/);
 
-  if (match) {
-    if (current) rules.push(current);
+for (const line of source.split(/\r?\n/)) {
+const trimmed = line.trim();
 
-    current = {
-      paragraph: match[1],
-      title: match[2] || "",
-      text: ""
-    };
-  } else if (line.startsWith("*1 Netiquette")) {
-    if (current) rules.push(current);
+const match = trimmed.match(
+/^(§\d+(?:.\d+)*)(?:\s+(.+))?$/
+);
 
-    current = {
-      paragraph: "*1",
-      title: "Netiquette",
-      text: line.replace("*1 Netiquette", "").trim()
-    };
-  } else if (current && line.trim()) {
-    current.text += (current.text ? "\n" : "") + line.trim();
-  }
+if (match) {
+if (current) rules.push(current);
+
+current = {
+paragraph: match[1],
+title: match[2] || "",
+text: ""
+};
+} else if (trimmed.startsWith("*1 Netiquette")) {
+if (current) rules.push(current);
+
+current = {
+paragraph: "*1",
+title: "Netiquette",
+text: trimmed.replace("*1 Netiquette", "").trim()
+};
+} else if (current && trimmed) {
+current.text += (current.text ? "\n" : "") + trimmed;
+}
 }
 
 if (current) rules.push(current);
 
-const input = document.querySelector("#query");
+const input =
+document.querySelector("#query") ||
+document.querySelector('input[type="search"]');
+
 const results = document.querySelector("#results");
 const count = document.querySelector("#count");
 
-function render() {
-  const q = input.value.trim().toLocaleLowerCase("de");
-
-  const matches = rules.filter(rule => {
-    const content = [
-      rule.paragraph,
-      rule.title,
-      rule.text
-    ].join(" ").toLocaleLowerCase("de");
-
-    return content.includes(q);
-  });
-
-  count.textContent = q
-    ? `${matches.length} Treffer`
-    : `${rules.length} Regeln verfügbar`;
-
-  results.replaceChildren();
-
-  if (!matches.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent = "Keine passenden Regeln gefunden.";
-    results.appendChild(empty);
-    return;
-  }
-
-  matches.forEach(rule => {
-    const article = document.createElement("article");
-    article.className = "result";
-
-    const heading = document.createElement("h2");
-    heading.textContent = `${rule.paragraph} – ${rule.title}`;
-
-    const body = document.createElement("p");
-    body.textContent = rule.text;
-
-    article.append(heading, body);
-    results.appendChild(article);
-  });
+if (!input || !results) {
+console.error("RegelRadar: Suchfeld oder Ergebnisbereich fehlt.");
+} else {
+function normalize(value) {
+return value
+.toLocaleLowerCase("de")
+.normalize("NFC")
+.trim();
 }
 
+function render() {
+const q = normalize(input.value);
+
+const matches = rules.filter(rule => {
+const content = normalize(
+$DIL0 $DIL1 $DIL2
+);
+
+return content.includes(q);
+    });
+
+if (count) {
+count.textContent = q
+? $DIL0 Treffer
+: $DIL1 Regeln verfügbar;
+}
+
+    results.replaceChildren();
+
+if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Keine passenden Regeln gefunden.";
+      results.appendChild(empty);
+      return;
+    }
+
+for (const rule of matches) {
+      const article = document.createElement("article");
+      article.className = "result";
+
+const heading = document.createElement("h2");
+heading.textContent =
+$DIL0 – $DIL1;
+
+const body = document.createElement("p");
+      body.textContent = rule.text;
+
+article.append(heading, body);
+      results.appendChild(article);
+    }
+  }
+
 input.addEventListener("input", render);
-render();
+  render();
+}
+</CodeBlock>
+
