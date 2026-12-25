@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>RegelRadar – Regelsuche</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">R</div>
+      <div><h1>RegelRadar</h1><p>Finde schnell die passende Regel.</p></div>
+    </header>
+    <section class="search">
+      <label for="query">Regeln durchsuchen</label>
+      <input id="query" type="search" placeholder="Suchbegriff oder Paragraf eingeben …" autocomplete="off">
+      <p id="count" aria-live="polite">Noch keine Regeltexte eingetragen.</p>
+    </section>
+    <section id="results" class="results">
+      <article class="result"><h2>Willkommen bei RegelRadar</h2><p>Die Suchseite ist bereit. Die freigegebenen Regeltexte werden im nächsten Schritt ergänzt.</p></article>
+    </section>
+    <footer>RegelRadar · Originaltexte statt KI-Zusammenfassungen</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
